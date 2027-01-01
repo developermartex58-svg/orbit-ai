@@ -1,0 +1,79 @@
+﻿<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><title>ORBIT AI</title><style>
+*{box-sizing:border-box;margin:0;padding:0;font-family:'Segoe UI',sans-serif}
+body{background:radial-gradient(ellipse at bottom,#111936 0%,#05070f 100%);color:#fff;min-height:100vh;display:flex;flex-direction:column;align-items:center;text-align:center;overflow:hidden}
+.stars{position:fixed;inset:0;background-image:radial-gradient(2px 2px at 20px 30px,#eee,transparent),radial-gradient(2px 2px at 140px 70px,#fff,transparent);background-size:300px 300px;opacity:.6;z-index:-2}
+#s1{min-height:100vh;width:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;position:relative}
+.planet{position:absolute;width:340px;height:340px;border-radius:50%;background:radial-gradient(circle at 30% 30%,#6366f1,#1e1b4b 60%,#05070f 90%);box-shadow:0 0 80px rgba(99,102,241,.4);z-index:-1}
+h1{font-size:4.5rem;letter-spacing:12px;background:linear-gradient(135deg,#fff 20%,#818cf8 60%,#e879f9 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.launch{margin-top:40px;padding:15px 40px;border:none;border-radius:12px;background:linear-gradient(90deg,#3b82f6,#8b5cf6);color:#fff;font-weight:700;letter-spacing:2px;cursor:pointer}
+#s2{display:none;min-height:100vh;width:100%;flex-direction:column;align-items:center;justify-content:center;padding:20px}
+.grid{display:flex;gap:24px;margin:40px 20px;flex-wrap:wrap;justify-content:center}
+.card{background:#0f172a;border:1px solid rgba(99,102,241,.35);border-radius:16px;width:260px;padding:34px 20px;cursor:pointer}
+.card:hover{transform:translateY(-6px);border-color:#8b5cf6}
+footer{position:fixed;bottom:16px;color:#475569;font-size:.7rem;letter-spacing:2px}
+#m{display:none;position:fixed;inset:0;background:rgba(3,6,18,.88);backdrop-filter:blur(6px);z-index:9999;align-items:center;justify-content:center}
+.box{background:#0b1120;border:1px solid rgba(99,102,241,.5);border-radius:18px;width:94%;max-width:720px;padding:22px;text-align:left}
+
+.msg-row{display:flex;flex-direction:column;max-width:82%}
+.msg-row.user{align-self:flex-end;align-items:flex-end}
+.msg-row.bot{align-self:flex-start;align-items:flex-start}
+.msg-sender{font-size:.72rem;color:#94a3b8;margin-bottom:4px;font-weight:600}
+.bubble{padding:11px 15px;border-radius:16px;line-height:1.5;font-size:.94rem;white-space:pre-wrap;word-wrap:break-word}
+.msg-row.user .bubble{background:linear-gradient(135deg,#3b82f6,#6366f1);color:#fff;border-bottom-right-radius:4px}
+.msg-row.bot .bubble{background:#131c31;color:#e2e8f0;border:1px solid rgba(99,102,241,.35);border-bottom-left-radius:4px}
+.row{display:flex;gap:10px}
+#i{flex:1;padding:12px 15px;border-radius:10px;border:1px solid #334155;background:#060a14;color:#fff;outline:none}
+.btn{padding:12px 24px;border:none;border-radius:10px;background:linear-gradient(90deg,#3b82f6,#8b5cf6);color:#fff;font-weight:700;cursor:pointer}
+.mbtn{margin-top:6px;padding:4px 10px;font-size:.75rem;border-radius:8px;border:1px solid rgba(99,102,241,.4);background:#1e1b4b;color:#c7d2fe;cursor:pointer}
+.msg-row{display:flex;flex-direction:column;max-width:82%}.msg-row.user{align-self:flex-end;align-items:flex-end}.msg-row.bot{align-self:flex-start;align-items:flex-start}.msg-sender{font-size:.72rem;color:#94a3b8;margin-bottom:4px;font-weight:600}.bubble{padding:11px 15px;border-radius:16px;line-height:1.5;font-size:.94rem;white-space:pre-wrap;word-wrap:break-word}.msg-row.user .bubble{background:linear-gradient(135deg,#3b82f6,#6366f1);color:#fff;border-bottom-right-radius:4px}.msg-row.bot .bubble{background:#131c31;color:#e2e8f0;border:1px solid rgba(99,102,241,.35);border-bottom-left-radius:4px}.msg-row{display:flex;flex-direction:column;max-width:82%;margin-bottom:8px}.msg-row.user{align-self:flex-end;align-items:flex-end}.msg-row.bot{align-self:flex-start;align-items:flex-start}.msg-sender{font-size:.72rem;color:#94a3b8;margin-bottom:3px;font-weight:600}.bubble{padding:11px 15px;border-radius:16px;line-height:1.5;font-size:.94rem;white-space:pre-wrap;word-wrap:break-word}.msg-row.user .bubble{background:linear-gradient(135deg,#3b82f6,#6366f1);color:#fff;border-bottom-right-radius:4px}.msg-row.bot .bubble{background:#131c31;color:#e2e8f0;border:1px solid rgba(99,102,241,.35);border-bottom-left-radius:4px}#o{height:380px!important;overflow-y:auto!important;background:#060a14!important;border:1px solid #1e293b!important;border-radius:12px!important;padding:16px!important;margin:14px 0!important;display:flex!important;flex-direction:column!important;gap:12px!important}.card{transition:all .25s cubic-bezier(.22,1,.36,1)!important;box-shadow:0 8px 25px rgba(0,0,0,.4)}
+.card:hover{transform:translateY(-8px) scale(1.03)!important;box-shadow:0 15px 35px rgba(99,102,241,.45)!important;border-color:#a855f7!important}
+.msg-row{animation:popMsg .25s cubic-bezier(.22,1,.36,1)}
+@keyframes popMsg{from{opacity:0;transform:translateY(10px) scale(.96)}to{opacity:1;transform:translateY(0) scale(1)}}
+.code-blk{background:#020617;border:1px solid #334155;border-radius:8px;padding:10px;margin:6px 0;font-family:Consolas,monospace;font-size:.85rem;color:#38bdf8;overflow-x:auto}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px}
+.chip{background:rgba(30,27,75,.8);border:1px solid rgba(99,102,241,.4);color:#c7d2fe;padding:4px 10px;border-radius:20px;font-size:.75rem;cursor:pointer;transition:.15s}
+.chip:hover{background:#4f46e5;color:#fff}
+.cbtn{margin-top:5px;padding:3px 9px;font-size:.72rem;border-radius:6px;border:1px solid rgba(99,102,241,.4);background:#1e1b4b;color:#c7d2fe;cursor:pointer}
+.cbtn:hover{background:#4f46e5;color:#fff}
+</style><link rel="stylesheet" href="/static/extra.css"></head><body><div class="stars"></div>
+<div id="s1"><div class="planet"></div><h1>ORBIT AI</h1><button class="launch" onclick="go()">LAUNCH ORBIT ↗</button></div>
+<div id="s2"><h2>WELCOME TO ORBIT</h2><div class="grid">
+<div class="card" onclick="op('chat')"><div style="font-size:2.3rem">🤖</div><h3>ORBIT CHAT</h3></div>
+<div class="card" onclick="op('code')"><div style="font-size:2.3rem">💻</div><h3>ORBIT CODE</h3></div>
+<div class="card" onclick="op('image')"><div style="font-size:2.3rem">🎨</div><h3>ORBIT IMAGE</h3></div>
+</div></div><footer>ORBIT AI © 2027 - EXPLORE THE UNKNOWN</footer>
+<div id="m"><div class="box">
+<div style="display:flex;justify-content:space-between"><b id="mt" style="color:#818cf8"></b><div><button id="clr-btn" onclick="clr()" style="background:#3f1d2e;border:1px solid #f87171;color:#fca5a5;padding:4px 10px;border-radius:8px;cursor:pointer;margin-right:10px">Vymazať pamäť</button><button onclick="m.style.display='none'" style="background:none;border:none;color:#94a3b8;font-size:1.2rem;cursor:pointer">✕</button></div></div>
+<div id="o"></div>
+<div id="chips" class="chips"></div><div class="row"><input id="i" placeholder="Napíš správu..." onkeydown="if(event.key==='Enter')send()"><button id="send-btn" class="btn" onclick="send()">Odoslať</button></div>
+</div></div>
+<div style="position:fixed;top:18px;right:22px;z-index:9999;display:flex;gap:6px;background:#0f172a;padding:5px;border-radius:12px;border:1px solid #4f46e5">
+<button id="btn-sk" onclick="setLang('sk')" style="padding:5px 11px;border-radius:8px;border:none;cursor:pointer;font-weight:700;background:#4f46e5;color:#fff">SK</button>
+<button id="btn-en" onclick="setLang('en')" style="padding:5px 11px;border-radius:8px;border:none;cursor:pointer;font-weight:700;background:transparent;color:#94a3b8">EN</button>
+</div>
+<script>
+const H_SK={chat:'Ahoj! Som Orbit Chat. O čom pokecáme? 😊',code:'Orbit Code pripravený. Čo ideme riešiť?',image:'Zadaj popis obrázka.'};
+const H_EN={chat:'Hi! I am Orbit Chat. What shall we talk about? 🚀',code:'Orbit Code ready.',image:'Enter image description.'};
+window.currentLang=localStorage.getItem('orbit_lang')||'sk';let md='chat',mem={chat:[],code:[]};
+try{mem=JSON.parse(localStorage.getItem('om'))||{chat:[],code:[]}}catch(e){}
+function go(){s1.style.display='none';s2.style.display='flex'}
+function bub(r,t){let d=document.createElement('div');d.className='msg-row '+r;d.innerHTML='<div class="msg-sender">'+(r==='user'?'Ty':'Orbit')+'</div><div class="bubble"></div>';d.lastChild.innerText=t;o.appendChild(d);o.scrollTop=o.scrollHeight;return d.lastChild}
+function clr(){if(mem[md]){mem[md]=[];localStorage.setItem('om',JSON.stringify(mem))}op(md)}
+function op(x){md=x;mt.innerText='ORBIT '+x.toUpperCase();o.innerHTML='';bub('bot',(window.currentLang==='en'?H_EN:H_SK)[x]);if(mem[x])mem[x].forEach(z=>bub(z.role==='user'?'user':'bot',z.content));m.style.display='flex';i.focus()}
+async function send(){let t=i.value.trim();if(!t)return;i.value='';bub('user',t);let tb=bub('bot','Orbit premýšľa...');if(mem[md]){mem[md].push({role:'user',content:t});localStorage.setItem('om',JSON.stringify(mem))}let r=await(await fetch('/api',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({m:md,t,h:mem[md]||[],lang:window.currentLang})})).json();if(r.u){tb.innerHTML='<img src="'+r.u+'" style="max-width:100%;border-radius:8px">'}else{tb.innerText=r.r;if(mem[md]){mem[md].push({role:'assistant',content:r.r});localStorage.setItem('om',JSON.stringify(mem))}}}
+function setLang(l){window.currentLang=l;localStorage.setItem('orbit_lang',l);let e=l==='en';document.getElementById('btn-sk').style.background=!e?'#4f46e5':'transparent';document.getElementById('btn-en').style.background=e?'#4f46e5':'transparent';i.placeholder=e?'Write a message...':'Napíš správu...';if(m.style.display==='flex')op(md)}
+let ac=null;function beep(f,d){try{if(!ac)ac=new(window.AudioContext||window.webkitAudioContext)();let o=ac.createOscillator(),g=ac.createGain();o.connect(g);g.connect(ac.destination);o.frequency.value=f;g.gain.setValueAtTime(.05,ac.currentTime);g.gain.exponentialRampToValueAtTime(.001,ac.currentTime+d);o.start();o.stop(ac.currentTime+d)}catch(e){}}
+function fmt(t){let e=t.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');e=e.replace(/```([\s\(\S\)]*?)```/g,'<pre class="code-blk">$1</pre>');return e.replace(/\*\*(.*?)\*\*/g,'<b>$1</b>')}
+function bub(r,t,img){let d=document.createElement('div');d.className='msg-row '+r;d.innerHTML='<div class="msg-sender">'+(r==='user'?(window.currentLang==='en'?'You':'Ty'):'Orbit')+'</div><div class="bubble"></div>';let b=d.lastChild;if(img){b.innerHTML='<img src="'+t+'" style="max-width:100%;border-radius:8px"><br><a href="'+t+'" download="orbit.jpg" class="cbtn" style="display:inline-block;text-decoration:none">⬇ Stiahnuť</a>'}else{b.innerHTML=fmt(t);if(r==='bot'&&t!=='Orbit premýšľa...'){let cp=document.createElement('button');cp.className='cbtn';cp.innerText='📋 Kopírovať';cp.onclick=()=>{navigator.clipboard.writeText(t);cp.innerText='✅';setTimeout(()=>cp.innerText='📋 Kopírovať',1200)};d.appendChild(cp)}}o.appendChild(d);o.scrollTop=o.scrollHeight;return b}
+const CH={chat:['Povedz mi vtip 😂','Čo je nové vo svete? 🌍','Zahráme si slovný futbal? 🎮'],code:['Vysvetli cykly v Pythone 🐍','Oprav mi tento kód 🛠️','Precvič so mnou matiku ➗'],image:['Futuristické mesto v noci 🌃','Astronaut na skateboarde 🛹','Roztomilý kyber-pes 🐶']};
+let oldOp=op;op=function(x){beep(520,.08);oldOp(x);let ch=document.getElementById('chips');if(ch){ch.innerHTML='';(CH[x]||[]).forEach(q=>{let s=document.createElement('span');s.className='chip';s.innerText=q;s.onclick=()=>{i.value=q;send()};ch.appendChild(s)})}};
+let oldSend=send;send=async function(){beep(680,.06);await oldSend();beep(440,.1)};
+</script>
+<div style="position:fixed;top:18px;right:22px;z-index:9999;display:flex;gap:6px;background:#0f172a;padding:5px;border-radius:12px;border:1px solid #4f46e5"><button id="btn-sk" onclick="setLang('sk')" style="padding:5px 11px;border-radius:8px;border:none;cursor:pointer;font-weight:700;background:#4f46e5;color:#fff">SK</button><button id="btn-en" onclick="setLang('en')" style="padding:5px 11px;border-radius:8px;border:none;cursor:pointer;font-weight:700;background:transparent;color:#94a3b8">EN</button></div>
+<script src="/static/extra.js"></script></body></html>
+
+
+
+
+
+
